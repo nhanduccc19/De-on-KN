@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Khởi nghiệp | Mã đề HK242 – Trắc nghiệm 100 câu</title>
+<style>
+:root{
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light dark;
+  --bg:#edf2f7;
+  --paper:#ffffff;
+  --ink:#182539;
+  --muted:#64748b;
+  --line:#dce4ed;
+  --blue:#1b50a4;
+  --blue2:#e8f0ff;
+  --green:#187248;
+  --red:#b62938;
+  --amber:#8d5d0c;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.55 'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+header{
+  background:#153764;
+  color:#fff;
+  padding:22px 24px 20px;
+}
+header>div{max-width:1200px;margin:auto}
+.eyebrow{
+  font-size:11px;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+  color:#b7cfee;
+  font-weight:700;
+}
+h1{
+  font-size:clamp(22px,3.6vw,31px);
+  line-height:1.18;
+  margin:7px 0;
+}
+header p{margin:4px 0 0;color:#d6e4f6;font-size:13px}
+main{
+  max-width:1240px;
+  margin:auto;
+  padding:20px;
+  display:grid;
+  grid-template-columns:290px minmax(0,1fr);
+  gap:18px;
+  align-items:start;
+}
+.panel{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:20px;
+  box-shadow:0 2px 8px rgba(23,52,91,0.04);
+}
+.sidebar{display:flex;flex-direction:column;gap:14px}
+.sidebar .panel{padding:16px}
+h2{font-size:16px;margin:0 0 11px}
+label{
+  display:block;
+  font-size:12px;
+  font-weight:650;
+  color:var(--muted);
+  margin:11px 0 4px;
+}
+select,button{font:inherit}
+select{
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:9px 10px;
+  background:var(--paper);
+  color:var(--ink);
+}
+button{
+  border:1px solid var(--line);
+  background:var(--paper);
+  border-radius:9px;
+  padding:10px 14px;
+  color:var(--ink);
+  font-weight:650;
+  cursor:pointer;
+  transition:border-color .15s,background-color .15s;
+}
+button:hover:not(:disabled){border-color:var(--blue);background:#f1f6ff}
+button:disabled{opacity:.43;cursor:not-allowed}
+.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.primary:hover:not(:disabled){background:#17468f;border-color:#17468f}
+.wide{width:100%;margin-top:10px}
+.small{font-size:12px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.stat{
+  background:#f4f7fb;
+  padding:8px 6px;
+  border-radius:8px;
+  text-align:center;
+}
+.stat strong{display:block;font-size:20px;line-height:1.2}
+.stat span{font-size:11px;color:var(--muted)}
+.stat.good strong{color:var(--green)}
+.stat.bad strong{color:var(--red)}
+.track{
+  height:8px;
+  background:#e1e8f1;
+  border-radius:10px;
+  overflow:hidden;
+  margin:12px 0 6px;
+}
+.track i{
+  display:block;
+  height:100%;
+  background:var(--blue);
+  transition:width .2s;
+}
+.progress-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+.navgrid{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:5px;
+  max-height:330px;
+  overflow:auto;
+  padding:2px;
+}
+.navgrid button{
+  font-size:12px;
+  padding:6px 2px;
+  border-radius:6px;
+}
+.navgrid button.correct{background:#ddf3e8;color:var(--green);border-color:#9cd1b5}
+.navgrid button.wrong{background:#ffeaeb;color:var(--red);border-color:#f2a7ad}
+.navgrid button.chosen{background:var(--blue2);color:var(--blue);border-color:#b4cdf7}
+.navgrid button.current{outline:2px solid var(--blue);outline-offset:1px}
+.navgrid button.marked:after{content:'•';color:#b88415;margin-left:2px}
+.legend{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  font-size:11px;
+  color:var(--muted);
+  margin-top:12px;
+}
+.dot{
+  width:9px;
+  height:9px;
+  display:inline-block;
+  border-radius:3px;
+  margin-right:4px;
+  vertical-align:middle;
+}
+.qhead{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.tag{
+  display:inline-block;
+  font-size:12px;
+  color:var(--blue);
+  font-weight:700;
+  background:var(--blue2);
+  padding:4px 9px;
+  border-radius:6px;
+}
+.qhead h2{font-size:20px;margin:6px 0 0}
+.question{
+  background:#f9fbfd;
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:18px 20px;
+  font-size:17px;
+  line-height:1.6;
+  font-weight:500;
+}
+.question.large{font-size:20px;line-height:1.65}
+.zoomrow{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:8px 0 14px;
+  gap:8px;
+}
+.zoomrow button{font-size:11px;padding:5px 10px}
+.choices{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+  margin:12px 0;
+}
+.choice-btn{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  text-align:left;
+  padding:13px 15px;
+  font-size:15px;
+  line-height:1.45;
+  font-weight:500;
+  min-height:48px;
+}
+.choice-key{
+  flex:0 0 28px;
+  height:28px;
+  border-radius:7px;
+  background:#edf2f7;
+  color:var(--ink);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:750;
+  font-size:14px;
+}
+.choice-btn.selected{
+  background:var(--blue2);
+  border-color:var(--blue);
+  color:var(--ink);
+}
+.choice-btn.selected .choice-key{
+  background:var(--blue);
+  color:#fff;
+}
+.choice-btn.correct{
+  background:#e4f6eb;
+  border-color:#69b68c;
+  color:var(--ink);
+}
+.choice-btn.correct .choice-key{
+  background:var(--green);
+  color:#fff;
+}
+.choice-btn.wrong{
+  background:#fee9eb;
+  border-color:#e49aa1;
+  color:var(--ink);
+}
+.choice-btn.wrong .choice-key{
+  background:var(--red);
+  color:#fff;
+}
+.feedback{
+  border:1px solid var(--line);
+  border-left:4px solid var(--blue);
+  border-radius:8px;
+  padding:13px 15px;
+  margin-top:15px;
+  background:#f6f9fc;
+}
+.feedback.good{border-left-color:var(--green)}
+.feedback.bad{border-left-color:var(--red)}
+.feedback h3{font-size:15px;margin:0 0 6px}
+.feedback p{margin:5px 0;font-size:14px}
+.warning{
+  color:var(--amber);
+  background:#fff6df;
+  padding:8px 10px;
+  border-radius:7px;
+  font-size:12px;
+  margin-top:10px;
+}
+.controls{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:9px;
+  margin-top:20px;
+  flex-wrap:wrap;
+}
+.controls .right{display:flex;gap:9px}
+.summary{margin-top:20px}
+.summary h2{margin-bottom:6px}
+.score{font-size:38px;font-weight:750;color:var(--blue)}
+.summary table{border-collapse:collapse;width:100%;font-size:13px;margin-top:10px}
+.summary th,.summary td{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.summary td:last-child,.summary th:last-child{text-align:right}
+.foot{margin:18px 0 0;color:var(--muted);font-size:12px}
+[hidden]{display:none!important}
+@media(max-width:780px){
+  main{grid-template-columns:1fr;padding:12px;gap:12px}
+  .sidebar{order:2}
+  .panel{padding:15px}
+  .navgrid{grid-template-columns:repeat(10,1fr);max-height:210px}
+  .question{padding:14px 15px;font-size:16px}
+  .question.large{font-size:18px}
+  .controls{gap:7px}
+  .controls button{font-size:13px;padding:9px 12px}
+  .qhead h2{font-size:18px}
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#0f1722;
+    --paper:#17212f;
+    --ink:#e6edf6;
+    --muted:#93a3b8;
+    --line:#2a3a50;
+    --blue:#6aa3ff;
+    --blue2:#1d3357;
+    --green:#5fd39a;
+    --red:#ff8b97;
+    --amber:#f6c453;
+  }
+  select,button{background:#1d2a3c;color:var(--ink)}
+  button:hover:not(:disabled){background:#243650}
+  .primary{background:#2c63c4;border-color:#2c63c4}
+  .primary:hover:not(:disabled){background:#2555aa}
+  .stat,.feedback,.question{background:#1d2a3c}
+  .choice-key{background:#26374e;color:var(--ink)}
+  .choice-btn.correct{background:#12382a;border-color:#2d8560}
+  .choice-btn.wrong{background:#43202a;border-color:#9e3c4c}
+  .navgrid button.correct{background:#12382a;border-color:#2d8560}
+  .navgrid button.wrong{background:#43202a;border-color:#9e3c4c}
+  .warning{background:#3a2f12}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="eyebrow">Ngân hàng ôn tập · Môn Khởi nghiệp</div>
+    <h1>Đề kiểm tra HK242 – Trắc nghiệm 100 câu</h1>
+    <p>100 câu trắc nghiệm (L.O.1 – L.O.4 &amp; Phần bổ sung) · Đáp án theo vòng tròn xanh đã khoanh</p>
+  </div>
+</header>
+
+<main>
+  <aside class="sidebar">
+    <section class="panel">
+      <h2>Thiết lập lượt làm</h2>
+      <label for="topic">Chuyên đề</label>
+      <select id="topic">
+        <option value="all">Toàn bộ đề (100 câu)</option>
+      </select>
+      <label for="mode">Chế độ</label>
+      <select id="mode">
+        <option value="study">Luyện tập – chấm ngay</option>
+        <option value="exam">Thi thử – chấm cuối</option>
+      </select>
+      <label for="count">Số câu</label>
+      <select id="count">
+        <option value="all">Tất cả câu trong chuyên đề</option>
+        <option value="10">10 câu</option>
+        <option value="20">20 câu</option>
+        <option value="30">30 câu</option>
+        <option value="50">50 câu</option>
+      </select>
+      <label for="order">Thứ tự</label>
+      <select id="order">
+        <option value="source">Theo thứ tự đề gốc</option>
+        <option value="shuffle">Xáo trộn câu hỏi</option>
+      </select>
+      <button id="start" class="primary wide">Bắt đầu lượt mới</button>
+      <button id="retry" class="wide">Luyện lại câu sai</button>
+      <p class="small" style="margin:10px 0 0">Tiến độ được tự động lưu trên trình duyệt này.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Tiến độ</h2>
+      <div class="stats">
+        <div class="stat"><strong id="answered">0</strong><span>Đã làm</span></div>
+        <div class="stat good"><strong id="right">–</strong><span>Đúng</span></div>
+        <div class="stat bad"><strong id="wrong">–</strong><span>Sai</span></div>
+      </div>
+      <div class="track"><i id="progress" style="width:0%"></i></div>
+      <div class="progress-row">
+        <span id="progressText" class="small">0/100 câu đã trả lời</span>
+        <span id="timerText" class="small">00:00</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Danh sách câu</h2>
+      <div id="nav" class="navgrid"></div>
+      <div class="legend">
+        <span><i class="dot" style="background:#d9e7ff"></i>Đã chọn</span>
+        <span><i class="dot" style="background:#bce8ce"></i>Đúng</span>
+        <span><i class="dot" style="background:#f4b5bc"></i>Sai</span>
+        <span>• Đánh dấu</span>
+      </div>
+    </section>
+  </aside>
+
+  <section class="panel">
+    <div class="qhead">
+      <div>
+        <span class="tag" id="topicName"></span>
+        <h2 id="qtitle"></h2>
+      </div>
+      <button id="mark">☆ Đánh dấu</button>
+    </div>
+
+    <div id="question" class="question"></div>
+
+    <div class="zoomrow">
+      <span class="small">Chọn đáp án bên dưới (hoặc phím A–D / 1–4)</span>
+      <button id="zoom">Cỡ chữ lớn</button>
+    </div>
+
+    <div class="choices" id="choices" aria-label="Chọn đáp án"></div>
+
+    <div id="feedback" class="feedback" aria-live="polite" hidden></div>
+
+    <div class="controls">
+      <button id="prev">← Câu trước</button>
+      <div class="right">
+        <button id="finish">Nộp bài</button>
+        <button id="next" class="primary">Câu sau →</button>
+      </div>
+    </div>
+
+    <section id="summary" class="summary" hidden></section>
+
+    <p class="foot">Nguồn câu hỏi: Đề kiểm tra môn Khởi nghiệp – Mã đề HK242 (100 câu). Phím tắt: A–D hoặc 1–4 để chọn đáp án, ←/→ để chuyển câu.</p>
+  </section>
+</main>
+
+<script>
+const BANK = [{"id": 1, "topic": 0, "lo": "L.O.1", "q": "Trong các dự án khởi nghiệp, mối quan hệ giữa người cố vấn và người được cố vấn, sự chia sẻ thông tin là:", "opts": {"A": "Tự nguyện giữa hai hoặc nhiều cá nhân.", "B": "Cần thiết và bắt buộc giữa đôi bên.", "C": "Người được cố vấn có nghĩa vụ phải chia sẻ thông tin với người cố vấn.", "D": "Người cố vấn có nghĩa vụ phải chia sẻ thông tin với người được cố vấn."}, "answer": "A", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 2, "topic": 0, "lo": "L.O.1", "q": "Khởi nghiệp được hiểu là quá trình:", "opts": {"A": "Có sự thay đổi và sáng tạo", "B": "Năng động của tầm nhìn", "C": "Gắn liền với sản phẩm và dịch vụ", "D": "Cả ba câu trên đều đúng"}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 3, "topic": 0, "lo": "L.O.1", "q": "Nhà khởi nghiệp thường có những đặc điểm sau, NGOẠI TRỪ:", "opts": {"A": "Nhạy bén", "B": "Sẵn sàng bỏ cuộc", "C": "Dấn thân", "D": "Mạo hiểm"}, "answer": "B", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 4, "topic": 0, "lo": "L.O.1", "q": "Việc nào sau đây không thuộc các giai đoạn chính quy trình khởi nghiệp:", "opts": {"A": "Xác định ý tưởng và phân tích thị trường", "B": "Thiết kế sản phẩm và phân tích cạnh tranh", "C": "Xây dựng chương trình tiếp thị bán hàng", "D": "Phát triển kế hoạch kinh doanh và gọi vốn"}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 5, "topic": 0, "lo": "L.O.1", "q": "“Tất cả sự đổi mới trong doanh nghiệp đều là kết quả của sự sáng tạo”. Phát biểu này:", "opts": {"A": "Đúng", "B": "Sai"}, "answer": "B", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 6, "topic": 0, "lo": "L.O.1", "q": "Doanh nghiệp có những cải tiến nhỏ, liên tục cho sản phẩm trong quá trình hoạt động, đó là đổi mới:", "opts": {"A": "Gia tăng", "B": "Duy trì", "C": "Phá vỡ", "D": "Đột phá"}, "answer": "A", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 7, "topic": 0, "lo": "L.O.1", "q": "Mô hình kinh doanh của Grab là một dạng đổi mới ……trong lĩnh vực dịch vụ giao thông công cộng.", "opts": {"A": "Gia tăng", "B": "Duy trì", "C": "Phá vỡ", "D": "Tiếp thị"}, "answer": "C", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 8, "topic": 0, "lo": "L.O.1", "q": "Điều nào sau đây khó xảy ra với nhà khởi nghiệp?", "opts": {"A": "Làm việc có kế hoạch", "B": "Toàn tâm, toàn ý cho công việc", "C": "Kiên nhẫn", "D": "Cân bằng được thời gian cho gia đình và công việc"}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 9, "topic": 0, "lo": "L.O.1", "q": "Ban cố vấn:", "opts": {"A": "Không có trách nhiệm pháp lý đối với công ty và đưa ra lời khuyên không ràng buộc", "B": "Có trách nhiệm pháp lý đối với công ty và đưa ra lời khuyên không ràng buộc", "C": "Không có trách nhiệm pháp lý đối với công ty và đưa ra lời khuyên có tính ràng buộc", "D": "Có trách nhiệm pháp lý đối với công ty và đưa ra lời khuyên có ràng buộc cụ thể"}, "answer": "A", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 10, "topic": 0, "lo": "L.O.1", "q": "Uber là công ty taxi sử dụng công nghệ để đặt xe taxi. Khởi nghiệp của công ty taxi này cơ bản là dựa vào:", "opts": {"A": "Thị trường kéo.", "B": "Công nghệ đẩy.", "C": "Kết hợp thị trường kéo và công nghệ đẩy.", "D": "Nguồn lực tài chính mạnh."}, "answer": "B", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 11, "topic": 0, "lo": "L.O.1", "q": "Anh Lê Duy Nghiêm, nhà sáng lập công ty DataBrain nhận ra sự cấp thiết của mối quan hệ bền vững với khách hàng đối với công ty, công ty cung cấp gói dịch vụ FacePass nhằm cung cấp giải pháp dựa trên công nghệ trí tuệ nhân tạo giúp doanh nghiệp hiểu rõ khách hàng thông qua dữ liệu từ khách hàng. Ý tưởng khởi nghiệp của anh Nghiêm xuất phát từ:", "opts": {"A": "Thị trường kéo.", "B": "Công nghệ đẩy.", "C": "Nhu cầu cá nhân.", "D": "Tất cả đều đúng."}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 12, "topic": 0, "lo": "L.O.1", "q": "Nhà khởi nghiệp tiềm năng cần phải đánh giá:", "opts": {"A": "Kinh nghiệm kinh doanh, kỹ năng quản lý.", "B": "Sự sẵn sàng làm chủ doanh nghiệp khởi nghiệp.", "C": "Phân tích các điểm mạnh, điểm yếu của mình.", "D": "Cả 3 lựa chọn a), b), c) đều đúng."}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 13, "topic": 0, "lo": "L.O.1", "q": "Các quá trình trong một đội nhóm gồm:", "opts": {"A": "Quá trình phối hợp và quá trình quan hệ chuyên môn.", "B": "Quá trình hình thành và quá trình phối hợp.", "C": "Hình thành – xung đột – bình thường hóa – hoạt động hiệu quả.", "D": "Hình thành – xung đột – hoạt động hiệu quả – khủng hoảng."}, "answer": "C", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 14, "topic": 0, "lo": "L.O.1", "q": "“Một ý tưởng khởi nghiệp tốt sẽ mang đến cho bạn cơ hội kinh doanh tuyệt vời”. Phát biểu này:", "opts": {"A": "Đúng", "B": "Sai"}, "answer": "B", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 15, "topic": 0, "lo": "L.O.1", "q": "Điều KHÔNG quan trọng đối với nhà khởi nghiệp là:", "opts": {"A": "Có cơ hội kinh doanh tốt", "B": "Có những người cộng sự cùng chí hướng và gắn bó", "C": "Có năng lực thực hiện được tất cả các công việc của doanh nghiệp", "D": "Có tư duy tốt"}, "answer": "C", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 16, "topic": 0, "lo": "L.O.1", "q": "Chọn phát biểu SAI:", "opts": {"A": "Trong lĩnh vực kinh doanh, khởi nghiệp là việc thành lập, tổ chức, quản lý một doanh nghiệp mới, tạo ra sản phẩm cung cấp cho thị trường.", "B": "Doanh nghiệp khởi nghiệp đổi mới sáng tạo (Innovation-driven enterprise) thường do một người sáng lập tổ chức trong một nhóm nhỏ có quan hệ gần gũi với nhau.", "C": "Nhà khởi nghiệp là người có ý tưởng tiềm năng có giá trị và sau đó quyết định khởi nghiệp để biến ý tưởng đó thành sản phẩm cung cấp cho thị trường.", "D": "Đổi mới sáng tạo là một quá trình biến đổi các ý tưởng mới và có tiềm năng giá trị nhằm tạo ra cái mới có ích cho cộng đồng và tiếp tục hoàn thiện cái mới đó đến mức tối ưu về năng suất và giá trị, gắn với thực tiễn thương mại."}, "answer": "B", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 17, "topic": 0, "lo": "L.O.1", "q": "Nhà khởi nghiệp đổi mới sáng tạo cần có:", "opts": {"A": "Hệ thống tư duy phát triển", "B": "Hệ thống tư duy sáng tạo", "C": "Hệ thống tư duy cố định", "D": "Cả a và b đều cần"}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 18, "topic": 0, "lo": "L.O.1", "q": "Để tiếp cận cơ hội khởi nghiệp, có thể kết hợp 2 phương pháp: (1) phỏng vấn khách hàng và (2) quan sát khách hàng. Giải pháp tốt nhất là:", "opts": {"A": "(1) trước và (2) sau.", "B": "(2) trước và (1) sau.", "C": "(1) và (2) song song nhau.", "D": "(1) trước hoặc (2) trước đều được."}, "answer": "B", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 19, "topic": 0, "lo": "L.O.1", "q": "Khi quan sát môi trường, nhà khởi nghiệp có nhận định là “người trong độ tuổi thanh niên chấp nhận chi trả cho những sản phẩm công nghệ mới”. Nhận định trên thuộc về:", "opts": {"A": "Tác lực kinh tế.", "B": "Tác lực xã hội.", "C": "Tác lực công nghệ.", "D": "Hành vi của thanh niên."}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 20, "topic": 0, "lo": "L.O.1", "q": "Chọn phát biểu đúng:", "opts": {"A": "Phân tích SWOT sẽ hỗ trợ quy trình phát triển mô hình kinh doanh.", "B": "Hai thành phần chính của khung tuyên bố giá trị là tuyên bố giá trị và mối quan hệ với khách hàng.", "C": "Cơ hội khởi nghiệp là một cơ hội đáp ứng nhu cầu của thị trường thông qua việc kết hợp sáng tạo các nguồn tài nguyên để tạo giá trị vượt trội.", "D": "Tất cả đều đúng."}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 21, "topic": 0, "lo": "L.O.1", "q": "Chọn phát biểu sai:", "opts": {"A": "Thực hiện phỏng vấn khách hàng chắc chắn giúp cho nhà khởi nghiệp có những thông tin đáng tin cậy.", "B": "Một trong những yếu tố nhằm xác định phân khúc khách hàng là dựa vào hành vi tiêu dùng của khách hàng.", "C": "Tổng thị trường khả dụng (TAM) = số lượng người dùng cuối × doanh thu hàng năm.", "D": "Tất cả đều sai."}, "answer": "A", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 22, "topic": 0, "lo": "L.O.1", "q": "Nhà khởi nghiệp tìm kiếm ý tưởng khởi nghiệp bằng “công nghệ đẩy” có nghĩa là họ:", "opts": {"A": "Căn cứ vào hiện trạng sử dụng công nghệ yếu kém trên thị trường.", "B": "Căn cứ vào nhu cầu của thị trường để tạo sản phẩm đáp ứng nhu cầu đó bằng cách cải tiến, đổi mới công nghệ của mình.", "C": "Tập trung vào nghiên cứu công nghệ mới, để từ đó tạo ra sản phẩm mới đáp ứng nhu cầu thị trường.", "D": "Tập trung vào hành vi tiêu dùng của khách hàng mục tiêu."}, "answer": "C", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 23, "topic": 0, "lo": "L.O.1", "q": "Nhà khởi nghiệp tìm kiếm ý tưởng khởi nghiệp bằng “thị trường kéo” có nghĩa là họ:", "opts": {"A": "Căn cứ vào hiện trạng sử dụng công nghệ yếu kém trên thị trường.", "B": "Căn cứ vào nhu cầu của thị trường để tạo sản phẩm đáp ứng nhu cầu đó bằng cách cải tiến, đổi mới công nghệ của mình.", "C": "Tập trung vào nghiên cứu công nghệ mới, để từ đó tạo ra sản phẩm mới đáp ứng nhu cầu thị trường.", "D": "Tập trung vào hành vi tiêu dùng của khách hàng mục tiêu."}, "answer": "B", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 24, "topic": 0, "lo": "L.O.1", "q": "Chọn phát biểu ĐÚNG về nhận thức cơ hội khởi nghiệp:", "opts": {"A": "Một ý niệm, cần phải được kết hợp với niềm tin về việc đạt được kết quả mong đợi.", "B": "Cảm nhận nhu cầu thị trường hay tài nguyên chưa được khai thác tối ưu.", "C": "Sử dụng công nghệ vượt trội để người dùng phải trả tiền nhiều hơn.", "D": "Tất cả đều đúng."}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 25, "topic": 1, "lo": "L.O.2", "q": "Bảng ma trận mô tả tổng quát sản phẩm giúp:", "opts": {"A": "Khách hàng tiềm năng hiểu biết rõ ràng về sản phẩm dịch vụ để đóng góp cho nhà khởi nghiệp", "B": "Thành viên nhóm khởi nghiệp hiểu biết rõ ràng về khách hàng", "C": "Nhà đầu tư hiểu biết rõ ràng về khách hàng", "D": "Cấp quản lý vĩ mô hiểu biết rõ ràng về khách hàng"}, "answer": "A", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 26, "topic": 1, "lo": "L.O.2", "q": "Thiết kế sản phẩm mẫu là:", "opts": {"A": "Minh hoạ trực quan bước đầu cho sản phẩm hoàn thiện", "B": "Sản phẩm hoàn thiện cuối cùng bán đến khách hàng", "C": "Sản phẩm hoàn thiện cuối cùng tặng khách hàng dùng thử", "D": "Sản phẩm hoàn thiện cuối cùng cho khách hàng mượn dùng thử"}, "answer": "A", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 27, "topic": 1, "lo": "L.O.2", "q": "Mục tiêu chính của sản phẩm mẫu:", "opts": {"A": "Giúp khách hàng quyết định mua sản phẩm", "B": "Giúp khách hàng quyết định mượn sản phẩm dùng thử và đánh giá", "C": "Nhận diện khái niệm sản phẩm nhanh hơn, rõ ràng và chính xác hơn", "D": "Giúp khách hàng quyết định mua các sản phẩm tương tự"}, "answer": "B", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 28, "topic": 1, "lo": "L.O.2", "q": "Khởi nghiệp tinh gọn (lean start up) gồm các giai đoạn:", "opts": {"A": "Xây dựng (build) – Học tập có kiểm chứng (learn) – Đo lường (measure)", "B": "Xây dựng (build) – Đo lường (measure) – Học tập có kiểm chứng (learn)", "C": "Học tập có kiểm chứng (learn) – Đo lường (measure) – Xây dựng (build)", "D": "Học tập có kiểm chứng (learn) – Xây dựng (build) – Đo lường (measure)"}, "answer": "B", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 29, "topic": 1, "lo": "L.O.2", "q": "Các tiêu chí có thể giúp thu hẹp danh sách thị trường mục tiêu:", "opts": {"A": "Khách hàng trong thị trường có lý do thích đáng để mua hàng không?", "B": "Đội ngũ bán hàng có thể dễ dàng tiếp cận khách hàng không?", "C": "Việc chiếm lĩnh phân khúc thị trường này có tạo đà để chiếm lĩnh các phân khúc thị trường khác không?", "D": "Cả ba câu trên đều đúng"}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 30, "topic": 1, "lo": "L.O.2", "q": "Kiểm tra ý tưởng sản phẩm nhằm:", "opts": {"A": "Đánh giá tiềm năng giá trị qua nhiều khía cạnh khác nhau, giúp nhà khởi nghiệp có cơ hội xem xét, hiệu chỉnh và thay đổi ý tưởng kinh doanh", "B": "Đánh giá tiềm năng kinh tế dòng tiền của sản phẩm qua nhiều khía cạnh khác nhau", "C": "Đánh giá tiềm năng xã hội dòng tiền của sản phẩm qua nhiều khía cạnh khác nhau", "D": "Đánh giá tiềm năng lợi nhuận của sản phẩm qua nhiều khía cạnh khác nhau"}, "answer": "A", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 31, "topic": 1, "lo": "L.O.2", "q": "Đánh giá vòng đời sản phẩm giúp:", "opts": {"A": "Nhà đầu tư biết khách hàng chưa mua và không có nhu cầu sử dụng sản phẩm trước đó", "B": "Nhà đầu tư biết khách hàng đã mua và sử dụng sản phẩm trước đó", "C": "Nhà khởi nghiệp xây dựng tình huống khách hàng mua và sử dụng sản phẩm xuyên suốt vòng đời", "D": "Nhà đầu tư đánh giá tiềm năng lợi nhuận của sản phẩm"}, "answer": "C", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 32, "topic": 1, "lo": "L.O.2", "q": "Trong tình huống sử dụng vòng đời của sản phẩm, khách hàng sau khi nhận diện phân tích các lựa chọn sẽ:", "opts": {"A": "Quyết định mua và sử dụng ngay", "B": "Quyết định hợp tác lâu dài và giới thiệu cho khách hàng kế tiếp", "C": "Quyết định sử dụng thử", "D": "Quyết định hợp tác lâu dài và KHÔNG giới thiệu cho khách hàng kế tiếp"}, "answer": "C", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 33, "topic": 1, "lo": "L.O.2", "q": "Mục đích chính của việc nghiên cứu cơ bản thị trường là gì:", "opts": {"A": "Trực tiếp tiếp xúc khách hàng", "B": "Lắng nghe và ghi nhận những chia sẻ của khách hàng", "C": "Hoàn thiện ý tưởng sản phẩm/dịch vụ, để đáp ứng tốt nhất nhu cầu của khách hàng", "D": "Thu hẹp danh sách thị trường mục tiêu"}, "answer": "C", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 34, "topic": 1, "lo": "L.O.2", "q": "Thị trường tiền tiêu là thị trường mà khi đã chiếm lĩnh được ưu thế, doanh nghiệp có sức mạnh để chiếm lĩnh được các thị trường lân cận bằng cách thay đổi ……cho phù hợp.", "opts": {"A": "Mô hình kinh doanh", "B": "Một ít chi tiết sản phẩm/dịch vụ", "C": "Quy mô sản xuất", "D": "Toàn bộ thiết kế sản phẩm"}, "answer": "B", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 35, "topic": 1, "lo": "L.O.2", "q": "Chân dung người dùng cuối là tổng hợp của các cá nhân đại diện cho khách hàng mục tiêu, là người đại diện giống nhất với khách hàng cơ bản trong:", "opts": {"A": "Thị trường cạnh tranh", "B": "Thị trường mới nổi", "C": "Thị trường tiền tiêu", "D": "Thị trường lân cận"}, "answer": "C", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 36, "topic": 1, "lo": "L.O.2", "q": "Đặc điểm nào sau đây cần được phác thảo trong chân dung người dùng cuối?", "opts": {"A": "Giới tính, độ tuổi", "B": "Thu nhập, vị trí địa lý", "C": "Động cơ hành động", "D": "Tất cả đều đúng"}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 37, "topic": 1, "lo": "L.O.2", "q": "Khách hàng điển hình được mô tả như một người tiêu biểu nhất trong:", "opts": {"A": "Chân dung người dùng cuối", "B": "Thị trường tiền tiêu", "C": "Phân khúc thị trường", "D": "Danh sách khách hàng"}, "answer": "A", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 38, "topic": 1, "lo": "L.O.2", "q": "Mục đích chính của mô hình 5 áp lực cạnh tranh của Michael Porter là gì?", "opts": {"A": "Quản lý danh mục sản phẩm", "B": "Quyết định sản phẩm nào sẽ ra mắt", "C": "Thông báo quyết định thẩm định đầu tư", "D": "Phân tích sự cạnh tranh trên một thị trường"}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 39, "topic": 1, "lo": "L.O.2", "q": "Một khách hàng đến siêu thị để mua máy tính và có nhiều lựa chọn như: HP, Lenovo, Máy tính bảng, Dell, Compaq. Đây là một ví dụ về:", "opts": {"A": "Quyền lực của nhà cung cấp cao", "B": "Mối đe dọa của người mới gia nhập là cao", "C": "Quyền lực của người mua cao", "D": "Cả ba câu trên đều đúng"}, "answer": "C", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 40, "topic": 1, "lo": "L.O.2", "q": "Một sản phẩm hoặc dịch vụ mà khách hàng mong đợi từ một ngành mà những người mới tham gia phải cung cấp nếu họ muốn cạnh tranh và tồn tại, được gọi là:", "opts": {"A": "Chi phí chuyển đổi", "B": "Chương trình khách hàng thân thiết", "C": "Các chương trình liên kết", "D": "Rào cản gia nhập"}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 41, "topic": 1, "lo": "L.O.2", "q": "Một yếu tố quyết định giúp nhà cung cấp tăng quyền thương lượng chính là:", "opts": {"A": "Khả năng tiếp cận dễ dàng", "B": "Sản phẩm thay thế cao", "C": "Mối đe dọa gia nhập", "D": "Chi phí chuyển đổi cao"}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 42, "topic": 1, "lo": "L.O.2", "q": "Rào cản nào sau đây giúp doanh nghiệp giảm được mối đe dọa từ đối thủ tiềm năng?", "opts": {"A": "Chiến lược giá cả", "B": "Liên minh", "C": "Khác biệt hóa sản phẩm", "D": "Ngân sách tiếp thị cao hơn"}, "answer": "C", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 43, "topic": 1, "lo": "L.O.2", "q": "Có ba yếu tố cơ bản tạo nên một giá trị cốt lõi mạnh của doanh nghiệp khởi nghiệp sáng tạo:", "opts": {"A": "Đẹp, bền, giá rẻ", "B": "Công nghệ tốt, quan trọng, bền", "C": "Duy nhất, quan trọng, phát triển theo thời gian", "D": "Giá rẻ, quan trọng, phát triển theo thời gian"}, "answer": "C", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 44, "topic": 1, "lo": "L.O.2", "q": "Để thu thập thông tin cạnh tranh doanh nghiệp có thể:", "opts": {"A": "Tham dự hội nghị thương mại, tham khảo website", "B": "Mua sản phẩm của đối thủ cạnh tranh, trò chuyện với khách hàng", "C": "Thiết lập cảnh báo e-mail trong Google, nghiên cứu tạp chí, trang web và blog liên quan", "D": "Tất cả các ý trên"}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 45, "topic": 1, "lo": "L.O.2", "q": "Chọn câu trả lời chính xác nhất: Phân tích SWOT nhằm:", "opts": {"A": "Xác định các điểm mạnh bên trong để tận dụng các cơ hội", "B": "Xác định các yếu tố bên ngoài để tránh các mối đe dọa bên ngoài", "C": "Xác định “điểm mạnh”, “điểm yếu”, “cơ hội” và “mối đe dọa”.", "D": "Mục đích xác định các điểm mạnh bên trong để tận dụng các cơ hội bên ngoài và tránh các mối đe dọa bên ngoài, đồng thời khắc phục các điểm yếu"}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 46, "topic": 1, "lo": "L.O.2", "q": "Để xác định khách hàng điển hình, nhà khởi nghiệp cần:", "opts": {"A": "Chọn một người dùng cuối từ danh sách khách hàng tiềm năng", "B": "Mô tả chi tiết các đặc điểm của người đó", "C": "Chắc chắn rằng mọi người trong doanh nghiệp điều hiểu về khách hàng điển hình và thường tham chiếu trong các hoạt động tiếp thị", "D": "Tất cả đều đúng"}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 47, "topic": 1, "lo": "L.O.2", "q": "Tổng thị trường khả dụng (TAM) là gì?", "opts": {"A": "Là tổng doanh thu nhà khởi nghiệp có được nếu chiếm được 100% thị phần của thị trường đang hoạt động để tạo ra giá trị cho cổ đông.", "B": "Là tổng lợi nhuận nhà khởi nghiệp có được nếu chiếm được 100% thị phần của thị trường đang hoạt động để tạo ra giá trị cho cổ đông.", "C": "Là tổng khách hàng nhà khởi nghiệp có được nếu chiếm được 100% thị phần của thị trường đang hoạt động để tạo ra giá trị cho cổ đông.", "D": "Là tổng suất sinh lợi tối thiểu nhà khởi nghiệp có được nếu chiếm được 100% thị phần của thị trường đang hoạt động để tạo ra giá trị cho cổ đông."}, "answer": "A", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 48, "topic": 1, "lo": "L.O.2", "q": "Các câu hỏi phát biểu nào sau đây là chưa phù hợp khi xác định các điểm mạnh của doanh nghiệp khởi nghiệp:", "opts": {"A": "Lợi thế của bạn là gì, bạn đang làm tốt những mảng nào", "B": "Bạn cạnh tranh với đối thủ ra sao, nguồn lực bạn đang có như thế nào", "C": "Những bí quyết nào sẽ giúp bạn đáp ứng nhu cầu của khách hàng", "D": "Bạn có ý tưởng tốt về sản phẩm và tin là sẽ chiến thắng khi đưa ra thị trường"}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 49, "topic": 2, "lo": "L.O.3", "q": "Phân tích Mô hình kinh doanh nhằm:", "opts": {"A": "Giúp các nhà khởi nghiệp hình dung mối tương quan giữa các yếu tố Hoạt động chính – Tuyên bố giá trị mang đến cho khách hàng – cách tạo ra Lợi nhuận – Nguồn lực chính một cách rõ ràng và cụ thể.", "B": "Giúp các nhà khởi nghiệp thuyết phục khách hàng tin tưởng sản phẩm dịch vụ.", "C": "Giúp trình bày với cơ quan chức năng quản lý nhà nước về tính hợp pháp trong kinh doanh.", "D": "Tất cả các phát biểu trên đều sai."}, "answer": "A", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 50, "topic": 2, "lo": "L.O.3", "q": "Trong phân tích Mô hình kinh doanh, phân tích phân khúc khách hàng mục tiêu, nhằm:", "opts": {"A": "Tìm kiếm một nhóm đối tượng khách hàng trọng yếu để tìm hiểu sâu hơn về họ.", "B": "Để khi thiết kế sản phẩm, dịch vụ có thể xác định được những đặc tính trọng tâm.", "C": "Để xác định các kênh truyền thông, tiếp cận với khách hàng hiệu quả nhất.", "D": "Tất cả các câu trên đều đúng."}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 51, "topic": 2, "lo": "L.O.3", "q": "Trong phân tích Mô hình kinh doanh, phân tích Nguồn lực chính, nhằm:", "opts": {"A": "Tìm hiểu để tiến hành những hoạt động cốt lõi, chúng ta cần phải có các nguồn lực chủ chốt nào.", "B": "Lựa chọn mô hình tổ chức của công ty có quy mô lớn nhất trong ngành và học hỏi.", "C": "Phân định quyền lực giữa các thành viên sáng lập.", "D": "Tất cả các câu trên đều đúng."}, "answer": "A", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 52, "topic": 2, "lo": "L.O.3", "q": "Phát biểu nào sau đây KHÔNG phải là “Tuyên bố Giá trị cho khách hàng”:", "opts": {"A": "Công ty chúng tôi mang đến sự kết nối cho con người một cách thuận lợi và tiết kiệm nhất.", "B": "Công ty chúng tôi mang đến một cách thức học tập, chia sẻ tri thức cá thể hóa cho từng cá nhân tham gia vào nền tảng của chúng tôi.", "C": "Công ty chúng tôi giúp cho những người độc thân tìm kiếm được người bạn đời phù hợp nhất.", "D": "Công ty chúng tôi sẽ là công ty hàng đầu Châu Á trong 10 năm tới."}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 53, "topic": 2, "lo": "L.O.3", "q": "Trong phân tích Mô hình kinh doanh, phân tích Mạng lưới đối tác, nhằm:", "opts": {"A": "Tìm kiếm các nguồn lực trọng yếu bổ sung cho việc phát triển năng lực chính để tạo ra giá trị tốt nhất, tối ưu nhất, từ đó hình thành nên năng lực cạnh tranh vượt trội.", "B": "Mở rộng quan hệ với chính quyền để được ủng hộ.", "C": "Tận dụng các cơ hội khi tham gia các hội nhóm để truyền thông quảng bá về công ty.", "D": "Tất cả các câu trên đều đúng."}, "answer": "A", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 54, "topic": 2, "lo": "L.O.3", "q": "NPV là chỉ tiêu phản ánh:", "opts": {"A": "Tổng các thu nhập mỗi năm trong suốt thời gian hoạt động của dự án", "B": "Giá trị qui đổi của tất cả dòng tiền dự án tại thời điểm t = 0 và được tính toán với lãi suất chiết khấu kỳ vọng", "C": "Giá trị lợi nhuận của dự án", "D": "Đánh giá dự án đáng giá khi so sánh với tỷ suất lợi nhuận kỳ vọng"}, "answer": "B", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 55, "topic": 2, "lo": "L.O.3", "q": "IRR là chỉ tiêu phản ánh:", "opts": {"A": "Tỷ suất sinh lời nội tại của dự án", "B": "Giá trị hiện tại thuần của dòng tiền", "C": "Tỷ suất sinh lời kỳ vọng", "D": "Tất cả a, b, c đều sai"}, "answer": "A", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 56, "topic": 2, "lo": "L.O.3", "q": "Giá trị trọn đời của một khách hàng (LTV) của một công ty khởi nghiệp là:", "opts": {"A": "Lợi nhuận từ một khách hàng khi sử dụng sản phẩm dịch vụ trong suốt vòng đời của khách hàng.", "B": "Doanh thu mà một nghiệp sản xuất thu được từ việc cho bán hàng cho khách hàng.", "C": "Lợi nhuận thu được từ 1 khách hàng trong 5 năm đầu tiên.", "D": "Tất cả đều đúng"}, "answer": "C", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 57, "topic": 2, "lo": "L.O.3", "q": "Việc lựa chọn mô hình doanh thu không dựa vào yếu tố nào sau đây:", "opts": {"A": "Tuyên bố giá trị", "B": "Cạnh tranh", "C": "Vận hành", "D": "Quan hệ khách hàng"}, "answer": "D", "explain": "Câu 57 trong PDF gốc được đánh dấu tick xanh ở D (và có tô vàng ở C).", "flag": true}, {"id": 58, "topic": 2, "lo": "L.O.3", "q": "Trong phân tích Mô hình kinh doanh, chọn phát biểu đúng về Tuyên bố Giá trị:", "opts": {"A": "Là giá cả mà công ty định bán cho khách hàng.", "B": "Là chi phí giá thành được công ty tính toán đề xuất với khách hàng.", "C": "Là những lời hứa mà công ty dự định làm cho khách hàng.", "D": "Là những giải pháp, mà thông qua sản phẩm/dịch vụ do công ty tạo ra, đề xuất để giải quyết những vấn đề (nỗi đau) cho khách hàng."}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 59, "topic": 2, "lo": "L.O.3", "q": "Trong phân tích Mô hình kinh doanh, phân tích nguồn lực chính, nhằm:", "opts": {"A": "Tính toán nhu cầu tiền cần đi vay, mượn, xin người khác.", "B": "Xác định các yếu tố nguồn lực then chốt để tạo nên năng lực cạnh tranh trọng yếu cho sản phẩm/dịch vụ.", "C": "Xác định nhân sự quan trọng không thể thiếu.", "D": "Tìm cách tổ chức công ty sao cho vững mạnh."}, "answer": "B", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 60, "topic": 2, "lo": "L.O.3", "q": "Chi phí nào là chi phí cơ hội:", "opts": {"A": "Chi phí khảo sát khách hàng", "B": "Chi phí thuê sản xuất phần mềm", "C": "Chi phí tổn thất khi không chọn một phương án tốt nhất", "D": "Chi phí nghiên cứu tạo ra 1 sản phẩm mới nhưng có kết quả đúng như mong muốn"}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 61, "topic": 2, "lo": "L.O.3", "q": "Mô hình kinh doanh của Tiki, được xem là:", "opts": {"A": "Mô hình kinh doanh bán lẻ truyền thống (Traditional Retailer).", "B": "Mô hình kinh doanh nhà sản xuất bán lẻ (Manufacturer/Retailer).", "C": "Mô hình kinh doanh nhượng quyền thương mại (Franchise).", "D": "Tất cả các câu trên đều đúng."}, "answer": "A", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 62, "topic": 2, "lo": "L.O.3", "q": "Chi phí nào là chi phí cố định:", "opts": {"A": "Chi phí thuê ngoài", "B": "Chi phí tiền lương trả cho nhân viên văn phòng", "C": "Chi phí cho các hoạt động tiếp thị", "D": "Tất cả đều đúng"}, "answer": "B", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 63, "topic": 2, "lo": "L.O.3", "q": "Trong phân tích Mô hình kinh doanh, phân tích chuỗi giá trị (value chain), nhằm:", "opts": {"A": "Tìm kiếm cơ hội đổi mới cách thức truyền thống của chuỗi cung ứng đang hoạt động.", "B": "Nhằm báo cáo với xã hội về ý tưởng kinh doanh hay như thế nào.", "C": "Nhằm giúp cho các nhà khởi nghiệp nhận các huân chương ghi ơn của xã hội.", "D": "Tất cả các câu trên đều sai."}, "answer": "A", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 64, "topic": 2, "lo": "L.O.3", "q": "Có 3 phương pháp: (i) Sử dụng hàm Excel: IRR(Values.[Guess]), (ii) Sử dụng phương pháp thử và sai (tỷ suất) cho đến khi NPV về 0, (iii) Tìm nghiệm phương trình NPV = 0 (theo i%). Để tìm IRR có thể sử dụng:", "opts": {"A": "(i) hoặc (ii)", "B": "(i) hoặc (iii)", "C": "(ii) hoặc (iii)", "D": "(i) hoặc (ii) hoặc (iii)"}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 65, "topic": 2, "lo": "L.O.3", "q": "COCA là:", "opts": {"A": "Chi phí chăm sóc khách hàng", "B": "Chi phí tiếp thị và bán hàng để có thêm 1 khách hàng mới", "C": "Chi phí trả cho 1 khách hàng mới", "D": "Tất cả ý trên đều đúng"}, "answer": "B", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 66, "topic": 2, "lo": "L.O.3", "q": "Khung giá ban đầu được xác lập ưu tiên theo yếu tố nào sau đây:", "opts": {"A": "Chi phí sản xuất và chi phí bán hàng tối thiểu", "B": "Giá trị sản phẩm mang lại cho khách hàng", "C": "Chi phí gấp đôi so với giá sản xuất", "D": "Cả a và b đều đúng"}, "answer": "B", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 67, "topic": 2, "lo": "L.O.3", "q": "Chi phí biến đổi là:", "opts": {"A": "Chi phí nguyên liệu để sản xuất sản phẩm", "B": "Chi phí truyền thông, quảng cáo", "C": "Chi phí để sản xuất thêm 1 đơn vị sản phẩm", "D": "Tất cả các loại chi phí trên"}, "answer": "A", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 68, "topic": 2, "lo": "L.O.3", "q": "Trong phân tích Mô hình kinh doanh, phân tích mô hình lợi nhuận, nhằm:", "opts": {"A": "Xác định kênh tạo ra lợi nhuận trọng yếu cho hoạt động kinh doanh mà đôi khi khách hàng không nhìn thấy được.", "B": "Cách thức chủ yếu mà công ty tìm được lợi nhuận", "C": "Biên lợi nhuận dự kiến và những rủi ro về lợi nhuận của hoạt động kinh doanh có thể có.", "D": "Tất cả câu trên đều đúng."}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 69, "topic": 3, "lo": "L.O.4", "q": "Tìm phát biểu SAI trong các phát biểu dưới đây:", "opts": {"A": "Khi vay vốn bằng hình thức thế chấp tài sản thì số vốn vay được luôn nhỏ hơn giá trị tài sản thế chấp", "B": "Tổng vốn của thành viên sáng lập phải luôn lớn hơn vốn của cổ đông mới", "C": "Khi vay tín chấp lãi suất thường sẽ cao hơn vay bằng hình thức thế chấp", "D": "Nguồn vốn từ việc phát hành trái phiếu không được xem là vốn của cổ đông"}, "answer": "B", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 70, "topic": 3, "lo": "L.O.4", "q": "Trong phần pitch về đội khởi nghiệp, nhà khởi nghiệp trình bày:", "opts": {"A": "Danh sách tất cả các thành viên của đội", "B": "Mô tả rõ kinh nghiệm và kiến thức chuyên môn", "C": "Đóng góp hiện tại/ tiềm năng", "D": "a, b, c đúng"}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 71, "topic": 3, "lo": "L.O.4", "q": "Trong phần pitch về tài chính, nhà khởi nghiệp không cần trình bày:", "opts": {"A": "Doanh thu, chi phí, và lợi nhuận thua lỗ dự báo ít nhất cho 3 năm – 5 năm kế hoạch", "B": "Chi tiết các báo cáo tài chính", "C": "Các chỉ số tài chính quan trọng (IRR, NPV, PP)", "D": "Các giả định cho việc dự báo"}, "answer": "B", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 72, "topic": 3, "lo": "L.O.4", "q": "Trong phần pitch về mô hình kinh doanh, nhà khởi nghiệp trình bày khung mô hình kinh doanh gồm những ô nào:", "opts": {"A": "Đối tác chính", "B": "Hoạt động chính, nguồn lực chính", "C": "Tuyên bố giá trị, mối quan hệ, phân khúc khách hàng", "D": "a, b, c đúng"}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 73, "topic": 3, "lo": "L.O.4", "q": "Khi lập kế hoạch kinh doanh tóm tắt, nhà khởi nghiệp nên tập trung vào việc gì?", "opts": {"A": "Tìm kiếm các nhà đầu tư lớn để huy động vốn", "B": "Phát triển một chiến lược kinh doanh chi tiết cho 5 năm tới", "C": "Tạo ra một bản tóm tắt chính xác và hấp dẫn về doanh nghiệp", "D": "Mô tả sự hấp dẫn và độc đáo của sản phẩm"}, "answer": "C", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 74, "topic": 3, "lo": "L.O.4", "q": "Vai trò của bản kế hoạch kinh doanh là gì?", "opts": {"A": "Giới thiệu công ty.", "B": "Kiểm tra thực tế toàn bộ và sâu sắc về việc khởi nghiệp.", "C": "Để nhận lời khuyên hay phản biện từ các nhà tư vấn Khởi nghiệp và mời gọi đầu tư.", "D": "Tất cả các ý trên."}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 75, "topic": 3, "lo": "L.O.4", "q": "Pitching là:", "opts": {"A": "Quá trình xây dựng kế hoạch đầu tư", "B": "Quá trình phân tích và đánh giá công ty đối tác", "C": "Quá trình trình diễn và giới thiệu ý tưởng đầu tư", "D": "Quá trình giải ngân và theo dõi đầu tư"}, "answer": "C", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 76, "topic": 3, "lo": "L.O.4", "q": "Các cách kêu gọi vốn đầu tư, bao gồm nhưng không giới hạn:", "opts": {"A": "Tìm kiếm nguồn từ ngân hàng", "B": "Kêu gọi vốn thông qua các thương vụ cho nhà khởi nghiệp", "C": "Kêu gọi vốn từ khách hàng, đối tác", "D": "Cả a, b, c đều đúng"}, "answer": "B", "explain": "Câu 76 trong PDF gốc có vòng tròn xanh ở B (và có tô vàng ở D).", "flag": true}, {"id": 77, "topic": 3, "lo": "L.O.4", "q": "Các nguồn vốn có thể kêu gọi đầu tư, bao gồm nhưng không giới hạn:", "opts": {"A": "Các quỹ đầu tư mạo hiểm", "B": "Nguồn vốn từ cộng đồng; nguồn vốn từ bạn bè, gia đình; nguồn vốn từ chính mình", "C": "Các nhà đầu tư cá nhân", "D": "Cả a, b, c đều đúng"}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 78, "topic": 3, "lo": "L.O.4", "q": "Các dấu hiệu cho thấy bản kế hoạch kinh doanh chưa được chuẩn bị tốt:", "opts": {"A": "Có lỗi chính tả hoặc thiếu khách quan, thiếu trích dẫn", "B": "Những nhà sáng lập không bỏ tiền vào công ty", "C": "Quá lạc quan về mặt tài chính và xác định thị trường quá rộng", "D": "Bản kế hoạch kinh doanh có một trong những dấu hiệu trên."}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 79, "topic": 3, "lo": "L.O.4", "q": "Một bản kế hoạch kinh doanh đầy đủ để làm gì?", "opts": {"A": "Tóm tắt các yếu tố quan trọng của doanh nghiệp", "B": "Định rõ các hoạt động và kế hoạch của công ty với mức độ chi tiết cao", "C": "Xác định mục tiêu tài chính cụ thể cho doanh nghiệp", "D": "Chuẩn bị kế hoạch kinh doanh cho các nhà đầu tư"}, "answer": "B", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 80, "topic": 3, "lo": "L.O.4", "q": "Mục đích chính của bản kế hoạch kinh doanh vận hành là gì?", "opts": {"A": "Tạo ra một cái nhìn tổng quan về doanh nghiệp", "B": "Thu hút nhà đầu tư", "C": "Hướng dẫn cho hoạt động nội bộ của công ty", "D": "Xác định chiến lược tiếp thị"}, "answer": "C", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 81, "topic": 3, "lo": "L.O.4", "q": "Pitching là:", "opts": {"A": "Quá trình xây dựng kế hoạch đầu tư", "B": "Quá trình phân tích và đánh giá công ty đối tác", "C": "Quá trình trình diễn và giới thiệu ý tưởng đầu tư", "D": "Quá trình giải ngân và theo dõi đầu tư"}, "answer": "C", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 82, "topic": 3, "lo": "L.O.4", "q": "Các cách kêu gọi vốn đầu tư, bao gồm nhưng không giới hạn:", "opts": {"A": "Tìm kiếm nguồn từ ngân hàng", "B": "Kêu gọi vốn thông qua các thương vụ cho nhà khởi nghiệp", "C": "Kêu gọi vốn từ khách hàng, đối tác", "D": "Cả a, b, c đều đúng"}, "answer": "D", "explain": "Câu 82 trong PDF gốc chưa được khoanh tròn đáp án (nội dung trùng câu 76). Tạm đặt đáp án D (Cả a, b, c đều đúng).", "flag": true}, {"id": 83, "topic": 3, "lo": "L.O.4", "q": "Một bài pitch cho dự án khởi nghiệp theo dạng On-Stage Pitch thường là:", "opts": {"A": "Có điều kiện về thời gian", "B": "Có điều kiện về không gian", "C": "Có sự chuẩn bị để đưa ra một bài thuyết trình đầy đủ với sản phẩm minh họa (demo) tại chỗ", "D": "Cả 3 câu đều đúng"}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 84, "topic": 3, "lo": "L.O.4", "q": "Một bài pitch cho dự án khởi nghiệp theo dạng Elevator Pitch thường là:", "opts": {"A": "Không quá 2 phút", "B": "Không quá 300 từ (hình ảnh và/hoặc từ ngữ kết hợp)", "C": "Cần có sự chuẩn bị để đưa ra một bài thuyết trình đầy đủ", "D": "Cả câu a, b"}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 85, "topic": 3, "lo": "L.O.4", "q": "Trình bày một dự án khởi nghiệp ở dạng khái niệm, tập trung vào làm cái gì, không tập trung vào làm như thế nào là dạng gọi vốn:", "opts": {"A": "On-Stage Pitch", "B": "Gọi vốn vay từ ngân hàng", "C": "Elevator Pitch", "D": "Cả a và b đều đúng"}, "answer": "C", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 86, "topic": 3, "lo": "L.O.4", "q": "Một bài gọi vốn cần trả lời câu hỏi nào sau đây:", "opts": {"A": "Cạnh tranh là gì, cạnh tranh với ai?", "B": "Quy trình bán hàng là gì, bán hàng cho ai?", "C": "Thị trường tiền tiêu là gì, phân khúc thị trường là gì?", "D": "Làm thế nào bạn giải quyết vấn đề (đáp ứng nhu cầu) theo cách riêng đặc thù?"}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 87, "topic": 3, "lo": "L.O.4", "q": "Dựa trên những câu hỏi nào sau đây có thể tạo ra cấu trúc bài thuyết trình cơ bản:", "opts": {"A": "Quy mô thị trường cho sản phẩm hiện nay và trong tương lai?", "B": "Bạn sẽ tiếp cận, thu hút và giữ khách hàng bằng cách nào?", "C": "Bạn sẽ cạnh tranh với ai, và bạn khác biệt như thế nào?", "D": "Cả a, b và c"}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 88, "topic": 3, "lo": "L.O.4", "q": "Trong cấu trúc bài thuyết trình cơ bản cần nêu những nội dung nào sau đây:", "opts": {"A": "Mô tả vấn đề/nhu cầu", "B": "Phân tích cạnh tranh và khác biệt", "C": "Mô tả thị trường tiền tiêu là gì?", "D": "Cả câu a và b"}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 89, "topic": 3, "lo": "L.O.4", "q": "Khung mô hình kinh doanh trong cấu trúc bài thuyết trình về mô hình kinh doanh gồm có:", "opts": {"A": "Đối tác chính, phân khúc thị trường, phân khúc thành các nhóm, lựa chọn thị trường mục tiêu", "B": "Phân tích nhu cầu và hành vi của khách hàng, mối quan hệ khách hàng, kênh, cơ cấu chi phí, dòng doanh thu", "C": "Đối tác chính, hoạt động chính, nguồn lực chính, tuyên bố giá trị, phân khúc khách hàng, mối quan hệ khách hàng, kênh, cơ cấu chi phí, dòng doanh thu", "D": "Cơ cấu chi phí, dòng doanh thu, đối thủ cạnh tranh, mối quan hệ khách hàng, kênh, cơ cấu chi phí, dòng doanh thu"}, "answer": "C", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 90, "topic": 3, "lo": "L.O.4", "q": "Phần tài chính trong cấu trúc bài thuyết trình cần trình bày được vấn đề sau:", "opts": {"A": "Trình bày chi tiết các báo cáo tài chính và dòng doanh thu", "B": "Trình bày doanh thu, chi phí, và lợi nhuận thua lỗ dự báo ít nhất cho 3 năm – 5 năm kế hoạch", "C": "Trình bày khách hàng là ai, và có đủ khách hàng không", "D": "Cả a, b và c đều đúng"}, "answer": "B", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 91, "topic": 4, "lo": "Bổ sung", "q": "Phân khúc thị trường có thể giúp doanh nghiệp như thế nào?", "opts": {"A": "Tiết kiệm chi phí quảng cáo", "B": "Tăng khả năng cạnh tranh và tập trung vào các nhóm khách hàng mục tiêu", "C": "Tăng trưởng thị trường nhanh chóng mà không cần nghiên cứu", "D": "Bỏ qua nhu cầu của khách hàng"}, "answer": "B", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 92, "topic": 4, "lo": "Bổ sung", "q": "Quá trình xác lập phân khúc thị trường bao gồm các bước nào?", "opts": {"A": "Chọn thị trường mục tiêu, nghiên cứu sản phẩm, xác định chiến lược tiếp thị", "B": "Phân tích nhu cầu khách hàng, phân chia thị trường", "C": "Phân tích sản phẩm, phát triển chiến lược quảng cáo, chọn đối tác phân phối", "D": "Phân tích giá cả, phát triển chiến lược giá, xác định chiến lược truyền thông"}, "answer": "A", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 93, "topic": 4, "lo": "Bổ sung", "q": "Một trong các phương pháp ước tính tổng giá trị thị trường là:", "opts": {"A": "Dựa vào số lượng khách hàng tiềm năng và chi tiêu trung bình mỗi khách hàng", "B": "Dựa vào sản phẩm bán chạy nhất trong thị trường", "C": "Dựa vào tỷ lệ cạnh tranh trong ngành", "D": "Dựa vào chiến lược tiếp thị của đối thủ"}, "answer": "A", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 94, "topic": 4, "lo": "Bổ sung", "q": "Khi xác lập phân khúc thị trường, công ty cần phải:", "opts": {"A": "Xác định mức độ cạnh tranh trong ngành", "B": "Phân tích nhu cầu và hành vi của khách hàng", "C": "Chỉ dựa vào số liệu tài chính để xác định thị trường", "D": "Chỉ chọn phân khúc lớn nhất trên thị trường"}, "answer": "B", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 95, "topic": 4, "lo": "Bổ sung", "q": "Một trong các công cụ quan trọng để ước tính tổng giá trị thị trường là gì?", "opts": {"A": "Phân tích SWOT", "B": "Phân tích PESTEL", "C": "Dự báo doanh thu dựa trên số lượng khách hàng tiềm năng", "D": "Cả A và B đều đúng"}, "answer": "C", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 96, "topic": 4, "lo": "Bổ sung", "q": "Trong quá trình xác lập phân khúc thị trường, bước nào sau đây sẽ giúp doanh nghiệp chọn lựa thị trường mục tiêu?", "opts": {"A": "Đánh giá tiềm năng và lợi nhuận của từng phân khúc", "B": "Phân tích nhu cầu và hành vi của người tiêu dùng", "C": "Phát triển chiến lược giá và phân phối", "D": "Xác định chiến lược quảng cáo"}, "answer": "A", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 97, "topic": 4, "lo": "Bổ sung", "q": "Chân dung người dùng cuối giúp doanh nghiệp làm gì?", "opts": {"A": "Xác định giá bán phù hợp với thị trường", "B": "Nắm rõ nhu cầu và kỳ vọng của người tiêu dùng cuối cùng", "C": "Phát triển các chiến lược quảng cáo đại trà", "D": "Dự báo các xu hướng công nghệ mới"}, "answer": "B", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 98, "topic": 4, "lo": "Bổ sung", "q": "Điều nào dưới đây là yếu tố quan trọng khi xây dựng chân dung người dùng cuối?", "opts": {"A": "Địa điểm sinh sống", "B": "Mức thu nhập và độ tuổi", "C": "Thói quen sử dụng sản phẩm và các vấn đề người dùng gặp phải", "D": "Các ý trên đều đúng"}, "answer": "D", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 99, "topic": 4, "lo": "Bổ sung", "q": "Khách hàng điển hình có thể giúp công ty:", "opts": {"A": "Xác định các nhóm khách hàng tiềm năng và chiến lược tiếp cận", "B": "Tăng trưởng doanh thu nhanh chóng mà không cần chiến lược marketing", "C": "Đưa ra sản phẩm phù hợp với mọi đối tượng người tiêu dùng", "D": "Tiết kiệm chi phí sản xuất và vận hành"}, "answer": "A", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}, {"id": 100, "topic": 4, "lo": "Bổ sung", "q": "Chân dung người dùng cuối có thể giúp công ty tạo ra chiến lược marketing như thế nào?", "opts": {"A": "Xác định các chiến lược giá phù hợp", "B": "Tạo ra các chiến dịch marketing nhắm vào đúng đối tượng và giải quyết các vấn đề của người tiêu dùng", "C": "Phát triển sản phẩm phù hợp với mọi nhóm khách hàng", "D": "Xác định kênh phân phối sản phẩm hiệu quả nhất"}, "answer": "B", "explain": "Đáp án theo vòng tròn xanh đã khoanh trong đề gốc HK242.", "flag": false}];
+const TOPICS = ["L.O.1 · Tổng quan khởi nghiệp & Đổi mới sáng tạo", "L.O.2 · Ý tưởng, Sản phẩm mẫu & Thị trường", "L.O.3 · Mô hình kinh doanh & Tài chính", "L.O.4 · Kế hoạch kinh doanh, Gọi vốn & Pitching", "Phần bổ sung · Phân khúc & Chân dung khách hàng"];
+
+const $ = id => document.getElementById(id);
+const map = new Map(BANK.map(q => [q.id, q]));
+const STORE = 'khoi-nghiep-hk242-v1';
+
+let s = {
+  ids: BANK.map(q => q.id),
+  idx: 0,
+  answers: {},
+  marks: [],
+  mode: 'study',
+  finished: false,
+  elapsedSec: 0,
+  settings: { topic: 'all', count: 'all', order: 'source' }
+};
+let mistakes = [];
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE) || 'null');
+  if (saved && saved.s && Array.isArray(saved.s.ids) && saved.s.ids.length && saved.s.ids.every(x => map.has(x))) {
+    s = Object.assign({ elapsedSec: 0 }, saved.s);
+    mistakes = Array.isArray(saved.mistakes) ? saved.mistakes : [];
+  }
+} catch (e) {}
+
+TOPICS.forEach((t, i) => {
+  const o = document.createElement('option');
+  o.value = String(i);
+  o.textContent = `${t} (${BANK.filter(q => q.topic === i).length})`;
+  $('topic').append(o);
+});
+
+function formatTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, '0');
+  const r = String(sec % 60).padStart(2, '0');
+  return `${m}:${r}`;
+}
+
+setInterval(() => {
+  if (!s.finished) {
+    s.elapsedSec = (s.elapsedSec || 0) + 1;
+    $('timerText').textContent = formatTime(s.elapsedSec);
+    if (s.elapsedSec % 10 === 0) save();
+  }
+}, 1000);
+
+function save() {
+  try {
+    localStorage.setItem(STORE, JSON.stringify({ s, mistakes }));
+  } catch (e) {}
+}
+
+function syncSettings() {
+  $('topic').value = s.settings.topic;
+  $('mode').value = s.mode;
+  $('count').value = s.settings.count;
+  $('order').value = s.settings.order;
+}
+
+function visible() {
+  return s.mode === 'study' || s.finished;
+}
+
+function qnow() {
+  return map.get(s.ids[s.idx]);
+}
+
+function score() {
+  const a = s.ids.filter(id => s.answers[id]);
+  const r = a.filter(id => s.answers[id] === map.get(id).answer);
+  return { a: a.length, r: r.length, w: a.length - r.length };
+}
+
+function render() {
+  const q = qnow();
+  const v = visible();
+  const a = s.answers[q.id];
+  const sc = score();
+
+  $('topicName').textContent = TOPICS[q.topic];
+  $('qtitle').textContent = `Câu ${q.id} (${q.lo}) · ${s.idx + 1}/${s.ids.length}`;
+  $('question').textContent = q.q;
+  $('mark').textContent = s.marks.includes(q.id) ? '★ Đã đánh dấu' : '☆ Đánh dấu';
+  $('timerText').textContent = formatTime(s.elapsedSec || 0);
+
+  $('choices').replaceChildren();
+  const letters = Object.keys(q.opts);
+  for (const l of letters) {
+    const b = document.createElement('button');
+    b.className = 'choice-btn ' +
+      (a === l ? 'selected ' : '') +
+      (v && (a || s.finished) && l === q.answer ? 'correct ' : '') +
+      (v && a === l && l !== q.answer ? 'wrong ' : '');
+    b.setAttribute('aria-pressed', a === l ? 'true' : 'false');
+    b.disabled = s.finished || (s.mode === 'study' && !!a);
+
+    const keySpan = document.createElement('span');
+    keySpan.className = 'choice-key';
+    keySpan.textContent = l;
+
+    const textSpan = document.createElement('span');
+    textSpan.textContent = q.opts[l];
+
+    b.append(keySpan, textSpan);
+    b.addEventListener('click', () => choose(l));
+    $('choices').append(b);
+  }
+
+  const f = $('feedback');
+  f.hidden = !(v && (a || s.finished));
+  f.replaceChildren();
+  if (!f.hidden) {
+    const ok = a === q.answer;
+    f.className = 'feedback ' + (ok ? 'good' : a ? 'bad' : '');
+    const h = document.createElement('h3');
+    h.textContent = (ok ? '✓ Chính xác' : a ? '✕ Chưa chính xác' : 'Chưa trả lời') + ' · Đáp án đúng: ' + q.answer;
+    f.append(h);
+    const p = document.createElement('p');
+    p.textContent = q.explain;
+    f.append(p);
+    if (q.flag) {
+      const w = document.createElement('div');
+      w.className = 'warning';
+      w.textContent = 'Lưu ý: ' + q.explain;
+      f.append(w);
+    }
+  }
+
+  $('answered').textContent = sc.a;
+  $('right').textContent = v ? sc.r : '–';
+  $('wrong').textContent = v ? sc.w : '–';
+  $('progress').style.width = (sc.a / s.ids.length * 100) + '%';
+  $('progressText').textContent = `${sc.a}/${s.ids.length} câu đã trả lời`;
+  $('prev').disabled = s.idx === 0;
+  $('next').disabled = s.idx === s.ids.length - 1;
+  $('finish').disabled = s.finished;
+  $('retry').disabled = !mistakes.length && !(v && sc.w);
+
+  $('nav').replaceChildren();
+  for (const [i, id] of s.ids.entries()) {
+    const b = document.createElement('button');
+    b.textContent = id;
+    b.title = 'Câu ' + id;
+    b.className = (s.answers[id] ? (v ? (s.answers[id] === map.get(id).answer ? 'correct' : 'wrong') : 'chosen') : '') +
+      (i === s.idx ? ' current' : '') +
+      (s.marks.includes(id) ? ' marked' : '');
+    b.addEventListener('click', () => {
+      s.idx = i;
+      render();
+      if (window.innerWidth < 781) {
+        document.querySelector('main > section').scrollIntoView({ block: 'start', behavior: 'smooth' });
+      }
+    });
+    $('nav').append(b);
+  }
+
+  renderSummary();
+  save();
+}
+
+function choose(l) {
+  const q = qnow();
+  if (!q.opts[l]) return;
+  if (s.finished || (s.mode === 'study' && s.answers[q.id])) return;
+  const id = q.id;
+  s.answers[id] = l;
+  if (s.mode === 'study') {
+    if (l !== q.answer) {
+      if (!mistakes.includes(id)) mistakes.push(id);
+    } else {
+      mistakes = mistakes.filter(x => x !== id);
+    }
+  }
+  render();
+}
+
+function go(d) {
+  s.idx = Math.max(0, Math.min(s.ids.length - 1, s.idx + d));
+  render();
+}
+
+function renderSummary() {
+  const e = $('summary');
+  e.hidden = !s.finished;
+  if (!s.finished) return;
+  const sc = score();
+  const r = sc.r / s.ids.length;
+  const by = TOPICS.map((t, i) => {
+    const ids = s.ids.filter(id => map.get(id).topic === i);
+    return ids.length ? `<tr><td>${t}</td><td>${ids.filter(id => s.answers[id] === map.get(id).answer).length}/${ids.length}</td></tr>` : '';
+  }).join('');
+
+  e.innerHTML = `<hr style="border:0;border-top:1px solid var(--line)">
+    <h2>Kết quả lượt làm</h2>
+    <div class="score">${(r * 10).toFixed(2)}/10</div>
+    <p>${sc.r} đúng · ${sc.w} sai · ${s.ids.length - sc.a} bỏ trống · Thời gian: ${formatTime(s.elapsedSec || 0)}</p>
+    <table>
+      <thead><tr><th>Chuyên đề</th><th>Đúng / Tổng</th></tr></thead>
+      <tbody>${by}</tbody>
+    </table>
+    <p class="small">Bấm số câu ở danh sách để xem lại đáp án.</p>`;
+}
+
+function finish() {
+  if (s.finished) return;
+  s.finished = true;
+  for (const id of s.ids) {
+    if (s.answers[id] && s.answers[id] !== map.get(id).answer) {
+      if (!mistakes.includes(id)) mistakes.push(id);
+    } else if (s.answers[id] === map.get(id).answer) {
+      mistakes = mistakes.filter(x => x !== id);
+    }
+  }
+  render();
+  $('summary').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function reset(ids, mode, settings) {
+  s = { ids, idx: 0, answers: {}, marks: [], mode, finished: false, elapsedSec: 0, settings };
+  syncSettings();
+  render();
+}
+
+$('start').addEventListener('click', () => {
+  const t = $('topic').value;
+  const c = $('count').value;
+  const o = $('order').value;
+  let ids = BANK.filter(q => t === 'all' || q.topic === +t).map(q => q.id);
+  if (o === 'shuffle') {
+    for (let i = ids.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [ids[i], ids[j]] = [ids[j], ids[i]];
+    }
+  }
+  if (c !== 'all') ids = ids.slice(0, +c);
+  reset(ids, $('mode').value, { topic: t, count: c, order: o });
+});
+
+$('retry').addEventListener('click', () => {
+  const ids = [...new Set([
+    ...mistakes,
+    ...(visible() ? s.ids.filter(id => s.answers[id] && s.answers[id] !== map.get(id).answer) : [])
+  ])].sort((a, b) => a - b);
+  if (!ids.length) {
+    $('progressText').textContent = 'Chưa có câu sai để luyện lại.';
+    return;
+  }
+  reset(ids, 'study', { topic: 'all', count: 'all', order: 'source' });
+});
+
+$('prev').addEventListener('click', () => go(-1));
+$('next').addEventListener('click', () => go(1));
+$('finish').addEventListener('click', finish);
+
+$('mark').addEventListener('click', () => {
+  const id = qnow().id;
+  s.marks = s.marks.includes(id) ? s.marks.filter(x => x !== id) : [...s.marks, id];
+  render();
+});
+
+$('zoom').addEventListener('click', () => {
+  const z = $('question').classList.toggle('large');
+  $('zoom').textContent = z ? 'Cỡ chữ chuẩn' : 'Cỡ chữ lớn';
+});
+
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.altKey || e.metaKey || ['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON'].includes(document.activeElement.tagName)) return;
+  const k = e.key.toUpperCase();
+  if ('ABCD'.includes(k) && k.length === 1) choose(k);
+  else if ('1234'.includes(k) && k.length === 1) choose('ABCD'[+k - 1]);
+  else if (k === 'ARROWRIGHT') { e.preventDefault(); go(1); }
+  else if (k === 'ARROWLEFT') { e.preventDefault(); go(-1); }
+});
+
+syncSettings();
+render();
+</script>
+</body>
+</html>
